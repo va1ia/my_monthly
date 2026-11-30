@@ -7,6 +7,8 @@
 - 边界与后续
 
 ## 当前状态
+
+2026-11-30：已在现有 Supabase 项目更新允许来源配置，支持 `https://mymonthly-woad.vercel.app`、`https://mymonthly.io` 和 `https://www.mymonthly.io`，保留原有 GitHub Pages 与本地来源。固定 Vercel 地址的预检和空请求校验已通过；未新增真实表单数据。发布与预览边界见 [部署说明](deployment.md)。
 2026-10-22：订阅表和 Edge Function 已部署，旧 JWT 校验经用户确认关闭，接口验证 publishable key。本地预览已启用（enabled: true），允许 localhost:4173 与 127.0.0.1:4173。
 
 已从网页真实提交 newsletter-test-20261022@example.com，两次提交均成功，后台只有一条记录。测试记录保留并明确标记，不是真实订阅者。公开密钥读取名单返回 HTTP 401。项目另有 Newsletter Subscription 表，本次未修改；当前表单连接 newsletter_subscribers。

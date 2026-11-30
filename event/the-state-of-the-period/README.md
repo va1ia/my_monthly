@@ -24,6 +24,8 @@ Figma 文件 `xKlCUK40XPwLkxbY9JOWIZ`，页面 `5:6`，活动分区 `39:140961`�
 - Bona Nova：原站使用的开源字体，集中注册于 styles/foundations/fonts.css，文件与 OFL 授权位于 assets/fonts/bona-nova/。不在标题 SVG 中嵌入字体。
 
 ## 表单与订阅
+
+2026-11-30：已在现有 Supabase 项目更新允许来源配置，支持 `https://mymonthly-woad.vercel.app`、`https://mymonthly.io` 和 `https://www.mymonthly.io`，保留原有 GitHub Pages 与本地来源。固定 Vercel 地址的预检和空请求校验已通过；未新增真实表单数据。发布与预览边界见 [部署说明](../../docs/deployment.md)。
 报名表单保留 Name、身份（Investor / Founder / Influencer / Other）、Email、Social Handle 四项及原文同意说明，加入必填验证、辅助标签、键盘焦点和提交状态。`form.json` 的 enabled 控制报名接口是否启用，endpoint 为接收 JSON POST 的 URL，publishableKey 为现有项目公开 key；响应须为 `{ "ok": true }` 才显示成功。字段为 name、role、email、social、event、submissionId、contactConsent 和机器人诱捕字段 website；未配置接口时不发送、不保存报名信息，也不显示成功提示。活动报名与 newsletter 为独立流程。
 
 已按用户要求在现有 Supabase 项目部署 event-register，报名独立保存于 public.event_registrations，表开启 RLS，撤销 anon / authenticated 的直接表权限，仅由后端 service_role 写入。迁移见 supabase/migrations/202611240001_event_registrations.sql，处理器见 supabase/functions/event-register/。同一活动与邮箱唯一，重试不会新增重复报名；保存原文同意说明对应的 contact_consent / consent_version。不加入 newsletter，也不触发 Contact 的邮件工作流。共享 Footer newsletter 继续复用现有 Supabase 名单服务。
