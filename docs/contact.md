@@ -18,6 +18,8 @@
 入口 contact.html，导航 Contact 指向 ./contact.html，支持静态预览和 GitHub Pages 子路径。访问 http://127.0.0.1:4173/contact.html。结构在 pages/contact/sections/{cards,form}/，数据在 content/contact/，样式入口 styles/contact/index.css，脚本 scripts/contact/。未新增框架或依赖。
 
 ## Supabase
+
+2026-11-30：已在现有 Supabase 项目更新允许来源配置，支持 `https://mymonthly-woad.vercel.app`、`https://mymonthly.io` 和 `https://www.mymonthly.io`，保留原有 GitHub Pages 与本地来源。固定 Vercel 地址的预检和空请求校验已通过；未新增真实表单数据。发布与预览边界见 [部署说明](deployment.md)。
 2026-10-23：现有项目 gfeutgwgqjsgegravjxk 已创建 contact_submissions，开启 RLS，撤销 anon/authenticated 表权限。表由后端 service_role 写入。schema 见 supabase/migrations/202610230001_contact.sql；不要在已建表项目重复执行。
 
 contact-submit 已部署，legacy JWT 关闭，函数内部使用 @supabase/server auth:publishable 检查公开 key。源文件在 supabase/functions/contact-submit/。浏览器部署将 handler.js 内联到 index.ts 对应 import 位置；CLI 可直接部署本地两文件版本。

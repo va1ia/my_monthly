@@ -2,6 +2,7 @@
 
 ## 目录
 - 本地预览
+- 发布与更新
 - 页面入口
 - 文件结构
 - 共享功能与数据
@@ -10,6 +11,9 @@
 
 ## 本地预览
 运行 `python3 scripts/tools/preview.py`，访问 http://127.0.0.1:4173/。项目使用原生 HTML / CSS / JavaScript 模块，无需安装依赖。请通过 HTTP 预览，直接双击 HTML 无法正常加载模块与 JSON。素材清单自动同步方式见 [工具说明](scripts/tools/README.md)。
+
+## 发布与更新
+代码保存在 GitHub `va1ia/my_monthly`，网页由 Vercel 项目 `my-monthly/my_monthly` 发布。固定地址：https://mymonthly-woad.vercel.app/。后续在独立分支修改并检查预览，确认后合并到 `main` 自动发布。Supabase 表单函数与数据库继续独立维护；允许来源配置、预览数据边界和验证记录见 [部署说明](docs/deployment.md)。
 
 ## 页面入口
 | 页面 | 入口 | 维护说明 |
@@ -65,5 +69,5 @@ docs/history/            旧修改记录，供追溯使用
 
 ## 后续事项
 - 核对尚未确认的 Figma 数值，保留现有页面效果与用户手动调整。
-- 按实际需求确定后续框架、正式部署流程与 URL 规则。
+- 保持现有静态页面与 `.html` URL；后续框架需求另行评估，发布流程见部署说明。
 - 开启 Shop 付款前完成收款说明中的配置与验证。

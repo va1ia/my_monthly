@@ -7,6 +7,7 @@
 - 数据与交互入口
 - 命名与入口
 - 样式维护
+- 部署边界
 
 ## 品牌页面
 Ambassador Program 入口为 `ambassador.html`，结构 `pages/ambassador/page.js`、样式 `styles/ambassador/index.css`、入口 `scripts/ambassador/index.js`、数据 `content/ambassador/page.json`，素材按 `assets/images/ambassador/{hero,program,perks}/` 分区。复用 Menu bar / Footer；本页按 Figma 使用专属 Perks 人物结尾，显式关闭通用 Pre-footer，避免重复花园。两个申请入口挂载到 main 与 Footer 之间的 ambassador-actions 占位区域，在 Footer 顶部停靠；人物绿色角色使用单个整组 SVG。全站 Pre-footer 的 Ambassador 卡片进入本页；申请表地址保留在本页配置。
@@ -72,3 +73,6 @@ Event 活动索引入口 event.html，结构 pages/event/event.js、样式 style
 字体文件继续只在 `fonts.css` 注册；通用字体栈全站共享，特殊字体的选择变量限定在对应页面。颜色与阴影暂保留原表，本次不改素材或重新匹配色板。
 
 目录继续按文件类型和页面 / 分区组织，不为了整理增加框架、依赖或中间目录。`docs/components.md` 是当前组件入口，组件细节以各自 README 为准；旧的逐次修改记录移入 `docs/history/`，不再混入当前规范。
+
+## 部署边界
+GitHub 保存代码，Vercel 项目 `my-monthly/my_monthly` 从 `main` 发布根目录静态文件；现有 `.html` 与 `event/<slug>/` URL 保持不变。页面直接读取公开 JSON 配置，尚无构建过程将 Vercel 环境变量注入前端。Supabase Edge Functions、数据库与 Contact 的邮件工作流独立运行，推送网页代码不会自动部署这些后台变更。来源限制与预览发布流程见 [部署说明](deployment.md)。
