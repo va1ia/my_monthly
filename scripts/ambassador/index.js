@@ -35,7 +35,7 @@ const track = document.querySelector('.amb-program__track');
 const dossier = document.querySelector('.amb-dossier');
 const cover = document.querySelector('.amb-dossier__cover');
 const learning = document.querySelector('.amb-learning');
-let start = 0, dropDistance = 0, slideDistance = 0, tail = 0, frame = 0;
+let start = 0, holdDistance = 0, dropDistance = 0, slideDistance = 0, frame = 0;
 const clamp = (value,min=0,max=1)=>Math.max(min,Math.min(max,value));
 
 function measure() {
@@ -53,13 +53,13 @@ function measure() {
   track.style.columnGap=`${Math.max(viewport*.1,inset+24)}px`;
   const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
   track.style.setProperty('--track-inset', `${inset}px`);
+  // 文件夹就位后先保留约 22vh 的阅读滚动距离，再开始掉落。
+  holdDistance = Math.max(140,innerHeight*.22);
   dropDistance = Math.max(400, innerHeight*.82);
   const finalInset = Math.max(16,(viewport-learning.offsetWidth)/2);
-  const lastSheet = learning.querySelector('.amb-learning__sheet:last-child');
-  const paperOverhang = learning.offsetWidth > viewport ? learning.offsetWidth-lastSheet.offsetLeft-lastSheet.offsetWidth : 0;
-  slideDistance = Math.max(0, inset+panel+gap+learning.offsetWidth-paperOverhang-viewport+finalInset);
-  tail = innerHeight*.24;
-  section.style.height = `${innerHeight+dropDistance+slideDistance+tail}px`;
+  // 横移到完整设计画布的右边，包含棕色底板与粉色纸，不能只对齐最后一张白纸。
+  slideDistance = Math.max(0, inset+panel+gap+learning.offsetWidth-viewport+finalInset);
+  section.style.height = `${innerHeight+holdDistance+dropDistance+slideDistance}px`;
   start = section.getBoundingClientRect().top+scrollY;
   schedule();
 }
@@ -84,12 +84,13 @@ function update() {
   eyes.style.setProperty('--eye-x', `${eyeX}px`); eyes.style.setProperty('--eye-y', `${eyeY}px`);
   if (moving && Math.max(Math.abs(targetCloudX-cloudX),Math.abs(targetCloudY-cloudY),Math.abs(targetEyeX-eyeX),Math.abs(targetEyeY-eyeY))>.01) schedule();
   if (!moving) return;
-  const travelled=clamp(scrollY-start,0,dropDistance+slideDistance+tail);
-  const drop=clamp(travelled/dropDistance);
+  const travelled=clamp(scrollY-start,0,holdDistance+dropDistance+slideDistance);
+  const afterHold=Math.max(0,travelled-holdDistance);
+  const drop=clamp(afterHold/dropDistance);
   // 覆盖文件夹先落下，再移动纸张与完整展开的右侧文件夹。
   cover.style.transform=`translate3d(${drop*2}%,${drop*drop*(innerHeight+dossier.offsetHeight)}px,0) rotate(${drop*8}deg)`;
   cover.style.opacity=String(1-clamp((drop-.72)/.28));
-  const slide=clamp(travelled-dropDistance,0,slideDistance);
+  const slide=clamp(afterHold-dropDistance,0,slideDistance);
   track.style.transform=`translate3d(${-slide}px,0,0)`;
 }
 function schedule() {if(!frame) frame=requestAnimationFrame(update);}

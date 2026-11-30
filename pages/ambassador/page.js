@@ -34,10 +34,10 @@ function renderProgram(data) {
       <div class="amb-program__track">
         <div class="amb-dossier">
           <div class="amb-dossier__pink" aria-hidden="true"></div><div class="amb-dossier__green" aria-hidden="true"></div>
-          ${image('program','clip-back','amb-dossier__clip')}
+          <span class="amb-dossier__clip-anchor" aria-hidden="true">${image('program','clip-back','amb-dossier__clip')}</span>
           <article class="amb-dossier__cover" aria-labelledby="amb-intro">${image('program','folder-cover','amb-dossier__cover-art')}<div class="amb-dossier__cover-copy"><h2 id="amb-intro">${escapeHTML(data.introTitle)}</h2><p>${escapeHTML(data.intro)}</p></div></article>
           <article class="amb-dossier__paper" aria-labelledby="amb-eligibility"><h2 id="amb-eligibility">${escapeHTML(data.eligibilityTitle)}</h2><ul>${data.eligibility.map(item=>`<li>${escapeHTML(item)}</li>`).join('')}</ul></article>
-          ${image('program','clip-front','amb-dossier__clip-front')}
+          <span class="amb-dossier__clip-anchor amb-dossier__clip-anchor--front" aria-hidden="true">${image('program','clip-front','amb-dossier__clip-front')}</span>
         </div>
         <article class="amb-learning" aria-labelledby="amb-learning-title">
           ${image('program','folder-open-left','amb-learning__folder amb-learning__folder--left')}${image('program','folder-open-right','amb-learning__folder amb-learning__folder--right')}

@@ -8,7 +8,7 @@
 ## 组件清单
 | 组件 | 说明 | 变体 | 状态 |
 | --- | --- | --- | --- |
-| Ambassador Program（页面专属） | [页面说明](../pages/ambassador/README.md) | 桌面 / 手机；减少动画 | 桌面 0.6 云朵、全局眼神跟随、无缝公告、文件夹横移、纸张旋转；申请入口在 Footer 顶部停靠；绿色人物整组 SVG |
+| Ambassador Program（页面专属） | [页面说明](../pages/ambassador/README.md) | 桌面 / 手机；减少动画 | 桌面文件夹统一尺寸字号；固定米色网格、底部渐隐；就位后短暂留白再掉落，横移完整画布后立即退出；云朵跟随、纸张旋转、Footer 申请入口停靠 |
 | Legal document | [组件说明](../components/legal-document/README.md) | 桌面 / 手机 | 服务条款与隐私政策共用；表格文案快照、原站排版、无 Share |
 | Press archive（页面专属） | [分区说明](../pages/press/sections/archive/README.md) | 桌面 / 手机；统一 20px / 3° 抬起；减少动画 | 六篇文章按日期排序；三周年和十月 Version 2.5 封面、链接已更新；共享订阅与背景视差 |
 | Menu bar | [组件说明](../components/menu-bar/README.md) | 桌面 / 手机；当前页标记 | 手机逆时针旋转按钮、上下滑动面板，无点按高亮，底部插画全宽，手机无选项下划线且完整保留四球；保留键盘焦点及减少动态效果 |
