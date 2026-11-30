@@ -79,7 +79,8 @@
 .amb-learning li { margin-bottom:.745cqw; }
 .amb-learning__end { position:absolute; left:12.26%; top:74.74%; width:62.51%; margin:0; font-size:1.489cqw; line-height:1.5; font-style:normal; }
 /* 4. Perks */
-.amb-perks { position:relative; padding:8vw 0 23vw; overflow:clip; }
+.amb-perks { position:relative; overflow:clip; }
+.amb-perks__scene { position:relative; padding:8vw 0 23vw; }
 .amb-perks__pattern { position:absolute; width:105%; max-width:none; height:auto; top:0; left:-2.5%; pointer-events:none; }
 .amb-perks__pattern--phone-top,.amb-perks__pattern--phone-bottom { display:none; }
 .amb-perks__board { position:relative; width:71%; margin:auto; padding:4% 3% 7%; background:var(--color-picnic-date); border:clamp(10px,2vw,34px) solid var(--color-ambassador-folder); border-radius:24px; outline:2px solid var(--color-before-dawn); box-shadow:inset 0 0 0 2px var(--color-before-dawn); transform:rotate(-1.14deg); container-type:inline-size; }
@@ -111,6 +112,17 @@ body:has(.site-header.is-open) .amb-actions { visibility:hidden; }
 /* 6. 手机与减少动画 */
 @media(min-width:768px) {
   .amb-hero__cloud,.amb-hero__friend { scale:.6; }
+  /* 前景限宽；背景 pattern 留在全宽 section，不随内容容器裁切。 */
+  .amb-perks__scene {
+    --amb-perks-max-width:1000px;
+    --amb-perks-scene-width:min(100vw,var(--amb-perks-max-width));
+    width:100%; max-width:var(--amb-perks-max-width); margin-inline:auto;
+    padding:calc(var(--amb-perks-scene-width)*.08) 0 calc(var(--amb-perks-scene-width)*.23);
+  }
+  .amb-perks__board { border-width:clamp(10px,calc(var(--amb-perks-scene-width)*.02),34px); }
+  .amb-perks__ground { top:calc(100% - var(--amb-perks-scene-width)*.07); }
+  .amb-perks__blue { bottom:calc(var(--amb-perks-scene-width)*-.018); }
+  .amb-character { bottom:calc(var(--amb-perks-scene-width)*.02); }
   /* 以展开文件夹的 1% 宽度统一桌面比例；封面对应展开后的一侧底板。 */
   .amb-program { --amb-folder-unit:min(.92vw,calc((100svh - 260px)*.024134),22px); }
   .amb-learning { width:calc(var(--amb-folder-unit)*100); }
@@ -137,7 +149,7 @@ body:has(.site-header.is-open) .amb-actions { visibility:hidden; }
 
   .amb-program__track { gap:8vw; }
   /* 手机原稿 403px：两组独立 pattern、285px 木框、单列纸张与底部角色。 */
-  .amb-perks { padding:6.73vw 0 18vw; }
+  .amb-perks__scene { padding:6.73vw 0 18vw; }
   .amb-perks__pattern--desktop { display:none; }
   .amb-perks__pattern--phone-top { display:block; width:104.89%; left:-1.916%; top:0; }
   .amb-perks__pattern--phone-bottom { display:block; width:104.89%; left:.56%; top:67.89vw; transform:rotate(180deg); }
